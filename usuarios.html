@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Usuários - Clínica Veterinária</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container mt-5">
+    <h1 class="mb-4">Cadastro de Usuários</h1>
+    <a href="dashboard.html" class="btn btn-secondary mb-3">Voltar ao Dashboard</a>
+
+    <form id="userForm" class="mb-4">
+        <input type="text" id="userNome" class="form-control mb-2" placeholder="Nome" required>
+        <input type="email" id="userEmail" class="form-control mb-2" placeholder="Email" required>
+        <input type="password" id="userSenha" class="form-control mb-2" placeholder="Senha" minlength="6" required>
+        <select id="userPerfil" class="form-select mb-2" required>
+            <option value="">Selecione o Perfil</option>
+            <option value="operador">Operador</option>
+            <option value="administrador">Administrador</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Cadastrar</button>
+    </form>
+
+    <ul id="listaUsuarios" class="list-group"></ul>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+let usuarios = [];
+
+userForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const nome = userNome.value.trim();
+    const email = userEmail.value.trim();
+    const senha = userSenha.value;
+    const perfil = userPerfil.value;
+    usuarios.push({nome,email,perfil});
+    renderUsuarios();
+    e.target.reset();
+});
+
+function renderUsuarios(){
+    listaUsuarios.innerHTML = '';
+    usuarios.forEach((u,i)=>{
+        const li = document.createElement('li');
+        li.classList.add('list-group-item','d-flex','justify-content-between');
+        li.innerHTML = `${u.nome} - ${u.email} - Perfil: ${u.perfil}
+        <button class="btn btn-danger btn-sm" onclick="removerUsuario(${i})">Excluir</button>`;
+        listaUsuarios.appendChild(li);
+    });
+}
+
+function removerUsuario(i){
+    usuarios.splice(i,1);
+    renderUsuarios();
+}
+</script>
+</body>
+</html>
